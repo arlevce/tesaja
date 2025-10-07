@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>404 Not Found</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: black;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Tampilan 404 */
+    #errorPage {
+      text-align: center;
+    }
+
+    #errorPage h1 {
+      font-size: 80px;
+      color: #ccc;
+    }
+
+    #errorPage p {
+      font-size: 18px;
+      color: #888;
+    }
+
+    /* Video tersembunyi di awal */
+    #vid {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* Navigasi Android */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      height: 60px;
+      background: #000;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .btn {
+      color: #ccc;
+      font-size: 26px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      transition: opacity 0.2s;
+    }
+
+    .btn:active {
+      opacity: 0.4;
+    }
+
+    .recent::before { content: '≡'; }
+    .home { border: 2px solid #ccc; border-radius: 50%; width: 24px; height: 24px; }
+    .back::before { content: '>'; }
+  </style>
+</head>
+<body>
+
+  <!-- Halaman error palsu -->
+  <div id="errorPage">
+    <h1>404</h1>
+    <p>Halaman tidak ditemukan</p>
+  </div>
+
+  <!-- Video -->
+  <video id="vid" loop playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+
+  <!-- Navigasi bawah -->
+  <div class="nav-bar">
+    <div class="btn recent"></div>
+    <div class="btn home"></div>
+    <div class="btn back"></div>
+  </div>
+
+  <script>
+    const video = document.getElementById('vid');
+    const errorPage = document.getElementById('errorPage');
+
+    // Saat tombol navigasi ditekan → ganti ke video
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        errorPage.style.display = 'none';
+        video.style.display = 'block';
+
+        const elem = document.documentElement;
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        }
+
+        video.play().catch(() => console.log('Autoplay gagal, butuh interaksi user'));
+      });
+    });
+  </script>
+
+</body>
+</html>
